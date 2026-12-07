@@ -1,48 +1,290 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Página Web</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus GO — Universidad Horizonte</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="encabezado" id="top">
+    <div class="encabezado-interior">
+      <a href="#inicio" class="marca" aria-label="Campus GO, ir al inicio">
+        <span class="marca-logo" aria-hidden="true">CG</span>
+        <span class="marca-nombre">Campus GO</span>
+      </a>
 
-    <header class="navbar">
-        <span class="logo">Mi Sitio</span>
-        <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#servicios">Servicios</a>
-            <a href="#contacto">Contacto</a>
-        </nav>
-    </header>
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#horario">Horario</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#anuncios">Anuncios</a>
+        <a href="#perfil" class="enlace-perfil" aria-label="Perfil de estudiante">
+          <span class="avatar-perfil" aria-hidden="true">EU</span>
+          <span>Perfil</span>
+        </a>
+      </nav>
+    </div>
+  </header>
 
-    <main id="inicio" class="contenedor">
-        <section class="hero">
-            <h1>Bienvenido a mi página web</h1>
-            <p>Esta es una estructura base separando el contenido en HTML y los estilos en CSS.</p>
-            <a href="#servicios" class="boton">Explorar</a>
-        </section>
+  <main class="principal">
+    <!-- SECCIÓN: INICIO -->
+    <section id="inicio" class="seccion seccion-inicio" aria-labelledby="titulo-inicio">
+      <h1 id="titulo-inicio" class="titulo-seccion">Inicio</h1>
+      <p class="texto-base">
+        <strong>Campus GO</strong> centraliza en un solo lugar los eventos, horarios de clase y anuncios oficiales
+        de la <strong>Universidad Horizonte</strong> para que el estudiante universitario consulte su rutina académica
+        y novedades institucionales sin revisar múltiples canales dispersos.
+      </p>
+    </section>
 
-        <section id="servicios" class="tarjetas">
-            <article class="tarjeta">
-                <h2>Bloque 1</h2>
-                <p>Descripción breve del primer elemento o servicio.</p>
-            </article>
-            <article class="tarjeta">
-                <h2>Bloque 2</h2>
-                <p>Descripción breve del segundo elemento o servicio.</p>
-            </article>
-            <article class="tarjeta">
-                <h2>Bloque 3</h2>
-                <p>Descripción breve del tercer elemento o servicio.</p>
-            </article>
-        </section>
-    </main>
+    <!-- SECCIÓN: HORARIO -->
+    <section id="horario" class="seccion" aria-labelledby="titulo-horario">
+      <div class="encabezado-bloque">
+        <h2 id="titulo-horario" class="titulo-seccion">Horario</h2>
+        <details class="desplegable-horario" open>
+          <summary class="boton-desplegable">Ver horario completo</summary>
+          <div class="tabla-contenedor">
+            <table class="tabla-horario">
+              <caption>Horario semanal de clases — Ciclo académico</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Lunes</th>
+                  <th scope="col">Martes</th>
+                  <th scope="col">Miércoles</th>
+                  <th scope="col">Jueves</th>
+                  <th scope="col">Viernes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="col-hora">08:00 - 10:00</th>
+                  <td>
+                    <div class="curso curso-azul">
+                      <span class="curso-nombre">Algoritmos y Estructuras</span>
+                      <span class="curso-aula">Aula A-204</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="curso curso-verde">
+                      <span class="curso-nombre">Física II</span>
+                      <span class="curso-aula">Lab B-102</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="curso curso-azul">
+                      <span class="curso-nombre">Algoritmos y Estructuras</span>
+                      <span class="curso-aula">Aula A-204</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="curso curso-verde">
+                      <span class="curso-nombre">Física II</span>
+                      <span class="curso-aula">Lab B-102</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="curso curso-morado">
+                      <span class="curso-nombre">Ingeniería de Software</span>
+                      <span class="curso-aula">Aula C-301</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="col-hora">10:00 - 12:00</th>
+                  <td>
+                    <div class="curso curso-morado">
+                      <span class="curso-nombre">Ingeniería de Software</span>
+                      <span class="curso-aula">Aula C-301</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="curso curso-ambar">
+                      <span class="curso-nombre">Cálculo Multivariable</span>
+                      <span class="curso-aula">Aula A-108</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="curso curso-ambar">
+                      <span class="curso-nombre">Cálculo Multivariable</span>
+                      <span class="curso-aula">Aula A-108</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="curso curso-azul">
+                      <span class="curso-nombre">Sistemas Operativos</span>
+                      <span class="curso-aula">Lab C-105</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="curso curso-verde">
+                      <span class="curso-nombre">Gestión de Proyectos</span>
+                      <span class="curso-aula">Aula B-201</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="col-hora">14:00 - 16:00</th>
+                  <td>
+                    <div class="curso curso-ambar">
+                      <span class="curso-nombre">Sistemas Operativos</span>
+                      <span class="curso-aula">Lab C-105</span>
+                    </div>
+                  </td>
+                  <td>—</td>
+                  <td>
+                    <div class="curso curso-morado">
+                      <span class="curso-nombre">Gestión de Proyectos</span>
+                      <span class="curso-aula">Aula B-201</span>
+                    </div>
+                  </td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
 
-    <footer id="contacto">
-        <p>&copy; 2026 - Todos los derechos reservados.</p>
-    </footer>
+    <!-- SECCIÓN: EVENTOS -->
+    <section id="eventos" class="seccion" aria-labelledby="titulo-eventos">
+      <div class="cabecera-con-filtro">
+        <h2 id="titulo-eventos" class="titulo-seccion">Eventos</h2>
+        <div class="control-filtro">
+          <label for="filtro-eventos" class="etiqueta-filtro">Filtrar por:</label>
+          <select id="filtro-eventos" class="selector-filtro" aria-label="Filtrar eventos">
+            <option value="cercano">Más cercano</option>
+            <option value="tecnologico">Evento tecnológico</option>
+            <option value="social">Evento social</option>
+            <option value="otros">Otros</option>
+          </select>
+        </div>
+      </div>
 
+      <div class="lista-rectangulos">
+        <article class="rectangulo-item">
+          <div class="rectangulo-contenido">
+            <span class="etiqueta-tipo">Evento tecnológico</span>
+            <h3 class="titulo-item">Jornada de Inteligencia Artificial y Cloud</h3>
+            <p class="texto-base">
+              Conferencias prácticas y talleres sobre despliegue en la nube, arquitectura de datos y casos aplicados en la industria.
+            </p>
+            <p class="meta-item"><strong>Lugar:</strong> Auditorio Central — Pabellón A</p>
+            <p class="meta-item"><strong>Duración:</strong> 3 horas (15:00 - 18:00)</p>
+          </div>
+          <div class="rectangulo-visual" role="img" aria-label="Ilustración referencial de evento tecnológico">
+            <span>Imagen: Tech / Cloud</span>
+          </div>
+        </article>
+
+        <article class="rectangulo-item">
+          <div class="rectangulo-contenido">
+            <span class="etiqueta-tipo">Evento social</span>
+            <h3 class="titulo-item">Encuentro de Integración Estudiantil</h3>
+            <p class="texto-base">
+              Actividad recreativa y de bienvenida para integrar a estudiantes de distintos ciclos, clubes y facultades.
+            </p>
+            <p class="meta-item"><strong>Lugar:</strong> Explanada Principal</p>
+            <p class="meta-item"><strong>Duración:</strong> 2 horas (17:00 - 19:00)</p>
+          </div>
+          <div class="rectangulo-visual" role="img" aria-label="Ilustración referencial de evento social">
+            <span>Imagen: Comunidad</span>
+          </div>
+        </article>
+
+        <article class="rectangulo-item">
+          <div class="rectangulo-contenido">
+            <span class="etiqueta-tipo">Otros</span>
+            <h3 class="titulo-item">Feria de Orientación Académica e Intercambios</h3>
+            <p class="texto-base">
+              Sesión informativa sobre convenios internacionales, movilidad estudiantil y requisitos de postulación.
+            </p>
+            <p class="meta-item"><strong>Lugar:</strong> Biblioteca Central — Sala 2</p>
+            <p class="meta-item"><strong>Duración:</strong> 2 horas (10:00 - 12:00)</p>
+          </div>
+          <div class="rectangulo-visual" role="img" aria-label="Ilustración referencial de orientación académica">
+            <span>Imagen: Orientación</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: ANUNCIOS -->
+    <section id="anuncios" class="seccion" aria-labelledby="titulo-anuncios">
+      <div class="cabecera-con-filtro">
+        <h2 id="titulo-anuncios" class="titulo-seccion">Anuncios</h2>
+        <div class="control-filtro">
+          <label for="filtro-anuncios" class="etiqueta-filtro">Alcance:</label>
+          <select id="filtro-anuncios" class="selector-filtro" aria-label="Filtrar anuncios por facultad o alcance">
+            <option value="universidad">Universidad entera</option>
+            <option value="facultad-ingenieria">Facultad de Ingeniería</option>
+            <option value="facultad-gestion">Facultad de Gestión</option>
+            <option value="otros">Otros</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="lista-rectangulos">
+        <article class="rectangulo-item rectangulo-columna">
+          <p class="emisor-anuncio"><strong>Emisor:</strong> Vicerrectorado Académico — Universidad Horizonte</p>
+          <h3 class="titulo-item">Cronograma oficial de matrícula y rectificación</h3>
+          <p class="texto-base">
+            Se informa a todos los estudiantes que las fechas de matrícula regular y rectificación estarán habilitadas según el último dígito del código estudiantil.
+          </p>
+          <details class="ver-mas">
+            <summary class="enlace-ver-mas">Ver más</summary>
+            <p class="detalle-extendido">
+              Recuerda verificar que no tengas pendientes administrativos ni observaciones en tu historial académico antes del cierre de cada turno. Ante incidencias, acércate a la oficina de registro en el horario habitual.
+            </p>
+          </details>
+        </article>
+
+        <article class="rectangulo-item rectangulo-columna">
+          <p class="emisor-anuncio"><strong>Emisor:</strong> Decanato de la Facultad de Ingeniería</p>
+          <h3 class="titulo-item">Mantenimiento programado de laboratorios de cómputo</h3>
+          <p class="texto-base">
+            Durante este fin de semana se realizará actualización de software y redes en los laboratorios del pabellón C.
+          </p>
+          <details class="ver-mas">
+            <summary class="enlace-ver-mas">Ver más</summary>
+            <p class="detalle-extendido">
+              Las reservas de equipos para prácticas libres se reanudarán el lunes desde las 07:30 horas. Los archivos locales no respaldados en la nube institucional serán depurados tras el mantenimiento.
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie-pagina" id="perfil">
+    <div class="pie-interior">
+      <div class="pie-bloque">
+        <h2 class="titulo-pie">Ayuda y documentación</h2>
+        <ul class="lista-pie">
+          <li><a href="#inicio">Guía rápida de Campus GO</a></li>
+          <li><a href="#horario">Preguntas frecuentes sobre horarios</a></li>
+          <li><a href="#anuncios">Normativa y comunicados oficiales</a></li>
+        </ul>
+      </div>
+
+      <div class="pie-bloque">
+        <h2 class="titulo-pie">Contacto — Universidad Horizonte</h2>
+        <p class="texto-pie">Correo electrónico: <a href="mailto:contacto@universidadhorizonte.edu.pe">contacto@universidadhorizonte.edu.pe</a></p>
+        <p class="texto-pie">Central telefónica: (01) 555-0190</p>
+      </div>
+
+      <div class="pie-bloque">
+        <h2 class="titulo-pie">Redes sociales oficiales</h2>
+        <ul class="lista-pie">
+          <li><a href="#top" aria-label="Instagram oficial de Universidad Horizonte">Instagram (@unihorizonte.oficial)</a></li>
+          <li><a href="#top" aria-label="TikTok oficial de Universidad Horizonte">TikTok (@unihorizonte.oficial)</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
