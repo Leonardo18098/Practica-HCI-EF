@@ -1,0 +1,532 @@
+/* ==========================================================================
+   PALETA 60-30-10 (ESTILO FORMAL UNIVERSITARIO)
+   - 60% Dominante claro: #f8fafc (fondo general) y #ffffff (superficies)
+   - 30% Secundario institucional: #0f294a (azul marino) y #334155 (texto)
+   - 10% Acento sobrio: #9a3412 / #b45309 (ámbar oscuro de alto contraste)
+   ========================================================================== */
+
+:root {
+  --bg-60: #f8fafc;
+  --surface-60: #ffffff;
+  --border-suave: #cbd5e1;
+
+  --primary-30: #0f294a;
+  --primary-30-hover: #1e3a5f;
+  --text-30: #1e293b;
+  --text-muted-30: #475569;
+
+  --accent-10: #9a3412;
+  --accent-10-bg: #fff7ed;
+  --accent-10-border: #fdba74;
+
+  /* Colores diferenciados para cursos del horario (alto contraste) */
+  --curso-azul-bg: #dbeafe;
+  --curso-azul-border: #1d4ed8;
+  --curso-azul-text: #1e3a8a;
+
+  --curso-verde-bg: #dcfce7;
+  --curso-verde-border: #15803d;
+  --curso-verde-text: #14532d;
+
+  --curso-morado-bg: #ede9fe;
+  --curso-morado-border: #6d28d9;
+  --curso-morado-text: #4c1d95;
+
+  --curso-ambar-bg: #fef3c7;
+  --curso-ambar-border: #b45309;
+  --curso-ambar-text: #78350f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-60);
+  color: var(--text-30);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary-30);
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent-10);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   ENCABEZADO Y NAVEGACIÓN (FLEXBOX)
+   ========================================================================== */
+
+.encabezado {
+  background-color: var(--primary-30);
+  color: var(--surface-60);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--accent-10);
+}
+
+.encabezado-interior {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--surface-60);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.marca-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 6px;
+  background-color: var(--accent-10);
+  color: var(--surface-60);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.navegacion a {
+  color: #f1f5f9;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navegacion a:hover {
+  background-color: var(--primary-30-hover);
+  color: var(--surface-60);
+}
+
+.enlace-perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding-right: 0.75rem !important;
+}
+
+.avatar-perfil {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: var(--surface-60);
+  color: var(--primary-30);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL Y SECCIONES
+   ========================================================================== */
+
+.principal {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.seccion {
+  margin-bottom: 3rem;
+  scroll-margin-top: 5rem;
+}
+
+.titulo-seccion {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-30);
+  border-left: 5px solid var(--accent-10);
+  padding-left: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.seccion-inicio {
+  background-color: var(--surface-60);
+  border: 1px solid var(--border-suave);
+  border-radius: 8px;
+  padding: 1.75rem;
+}
+
+.texto-base {
+  font-size: 1rem;
+  color: var(--text-30);
+  max-width: 75ch;
+}
+
+/* ==========================================================================
+   HORARIO Y DESPLEGABLE COMPLETO
+   ========================================================================== */
+
+.desplegable-horario {
+  background-color: var(--surface-60);
+  border: 1px solid var(--border-suave);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.boton-desplegable {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--primary-30);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.boton-desplegable::-webkit-details-marker {
+  display: none;
+}
+
+.boton-desplegable::before {
+  content: "▾";
+  color: var(--accent-10);
+  font-size: 1.1rem;
+}
+
+.desplegable-horario:not([open]) .boton-desplegable::before {
+  content: "▸";
+}
+
+.tabla-contenedor {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.tabla-horario {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabla-horario caption {
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--text-muted-30);
+  margin-bottom: 0.6rem;
+}
+
+.tabla-horario th,
+.tabla-horario td {
+  border: 1px solid var(--border-suave);
+  padding: 0.55rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.tabla-horario thead th {
+  background-color: var(--primary-30);
+  color: var(--surface-60);
+  font-weight: 600;
+}
+
+.col-hora {
+  background-color: #f1f5f9;
+  color: var(--primary-30);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.curso {
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  border-left: 4px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.curso-nombre {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.curso-aula {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.curso-azul {
+  background-color: var(--curso-azul-bg);
+  border-left-color: var(--curso-azul-border);
+  color: var(--curso-azul-text);
+}
+
+.curso-verde {
+  background-color: var(--curso-verde-bg);
+  border-left-color: var(--curso-verde-border);
+  color: var(--curso-verde-text);
+}
+
+.curso-morado {
+  background-color: var(--curso-morado-bg);
+  border-left-color: var(--curso-morado-border);
+  color: var(--curso-morado-text);
+}
+
+.curso-ambar {
+  background-color: var(--curso-ambar-bg);
+  border-left-color: var(--curso-ambar-border);
+  color: var(--curso-ambar-text);
+}
+
+/* ==========================================================================
+   CABECERAS CON FILTRO Y RECTÁNGULOS (EVENTOS Y ANUNCIOS)
+   ========================================================================== */
+
+.cabecera-con-filtro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.cabecera-con-filtro .titulo-seccion {
+  margin-bottom: 0;
+}
+
+.control-filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.etiqueta-filtro {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--primary-30);
+}
+
+.selector-filtro {
+  background-color: var(--surface-60);
+  color: var(--text-30);
+  border: 1.5px solid var(--primary-30);
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.lista-rectangulos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rectangulo-item {
+  background-color: var(--surface-60);
+  border: 1px solid var(--border-suave);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.rectangulo-columna {
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+.etiqueta-tipo {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-10);
+  background-color: var(--accent-10-bg);
+  border: 1px solid var(--accent-10-border);
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.titulo-item {
+  font-size: 1.15rem;
+  color: var(--primary-30);
+  margin-bottom: 0.4rem;
+}
+
+.meta-item {
+  font-size: 0.9rem;
+  color: var(--text-muted-30);
+  margin-top: 0.3rem;
+}
+
+.rectangulo-visual {
+  height: 135px;
+  border-radius: 6px;
+  border: 1px dashed var(--primary-30);
+  background-color: #eef2f6;
+  color: var(--primary-30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.emisor-anuncio {
+  font-size: 0.88rem;
+  color: var(--text-muted-30);
+  margin-bottom: 0.35rem;
+}
+
+.ver-mas {
+  margin-top: 0.7rem;
+}
+
+.enlace-ver-mas {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--accent-10);
+  cursor: pointer;
+  list-style: none;
+}
+
+.enlace-ver-mas::-webkit-details-marker {
+  display: none;
+}
+
+.enlace-ver-mas:hover {
+  text-decoration: underline;
+}
+
+.detalle-extendido {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-suave);
+  font-size: 0.95rem;
+  color: var(--text-30);
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA (GRID RESPONSIVE)
+   ========================================================================== */
+
+.pie-pagina {
+  background-color: var(--primary-30);
+  color: var(--surface-60);
+  border-top: 3px solid var(--accent-10);
+  padding: 2rem 1.5rem;
+}
+
+.pie-interior {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.titulo-pie {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+  color: var(--surface-60);
+}
+
+.lista-pie {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pie-pagina a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.pie-pagina a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.texto-pie {
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  margin-bottom: 0.4rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE (MÓVIL Y TABLET)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .encabezado-interior {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navegacion {
+    width: 100%;
+    gap: 0.6rem;
+  }
+
+  .rectangulo-item {
+    grid-template-columns: 1fr;
+  }
+
+  .rectangulo-visual {
+    height: 110px;
+  }
+
+  .pie-interior {
+    grid-template-columns: 1fr;
+  }
+}
